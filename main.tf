@@ -154,28 +154,6 @@ resource "aws_route" "database" {
   nat_gateway_id = aws_nat_gateway.main.id
 }
 
-resource "aws_vpc_peering_connection" "default" {
-count = var.is_peering_require?1:0
-  peer_owner_id =  t #acceptorID
-  peer_vpc_id   =  data.aws_vpc.defaul  # requestor it is roboshop
-  vpc_id        = aws_vpc.main.id
-  auto_accept   = true
- accepter {
-    allow_remote_vpc_dns_resolution = true
-  }
 
-  requester {
-    allow_remote_vpc_dns_resolution = true
-  }
-
- 
-tags =  merge(
-  vpc_peering_tags,
-  local.common_tags
-  {
-    Name = "${local.common_name}-default"
-  }
-)
-}
 
 
