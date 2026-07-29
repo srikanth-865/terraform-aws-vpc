@@ -14,7 +14,7 @@ count = var.is_peering_require?1:0
  
 tags =  merge(
   vpc_peering_tags,
-  local.common_tags
+  local.common_tags,
   {
     Name = "${local.common_name}-default"
   }

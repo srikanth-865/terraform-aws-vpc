@@ -7,3 +7,6 @@ data "aws_availability_zones" "available" {
   default = true
    
  }
+ data "aws_route_table" "default" {
+   route_table_id = data.aws_vpc.default.main.route_table_id
+ }
