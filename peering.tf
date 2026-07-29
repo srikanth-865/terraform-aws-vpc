@@ -1,5 +1,5 @@
 resource "aws_vpc_peering_connection" "default" {
-count = var.is_peering_require?1:0
+count = var.is_peering_require? 1 : 0
   peer_vpc_id   =  data.aws_vpc.default.id  #acceptor id is default
   vpc_id        = aws_vpc.main.id    #requestor our created vpc is roboshop
   auto_accept   = true
