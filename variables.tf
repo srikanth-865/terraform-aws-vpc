@@ -1,4 +1,4 @@
-variable "vpc_cidr" {
+variable "vpc_cidr" {  #main we declare for our VPC 
     type = string
     default = "10.0.0.0/16" 
 }

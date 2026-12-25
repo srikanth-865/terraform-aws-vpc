@@ -21,7 +21,7 @@ tags =  merge(
 )
 }
 
-resource "aws_route" "public_peering" {
+resource "aws_route" "public_peering" {  #we are going to peer for public subnets to default vpc
   count = var.is_peering_require? 1 : 0
   route_table_id            = aws_route_table.public.id  #it is requestor roboshop
   destination_cidr_block    = data.aws_vpc.default.cidr_block  #default cidr value

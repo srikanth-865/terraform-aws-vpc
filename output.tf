@@ -5,7 +5,7 @@ output "Azs_info" {
 output "vpc_id" {
   value = resource.aws_vpc.main.id
 }
-output "public_subnet_ids" {
+output "public_subnet_ids" {  #whatever we gave name likt these here same we use { public_subnet_ids } in module to get outputs
   value = aws_subnet.public[*].id #we can get ids all
 }
 output "private_subnet_ids" {
